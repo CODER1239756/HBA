@@ -10,7 +10,7 @@ A cute interactive multi-page birthday website for Anya's 16th birthday (Septemb
 - Red & cream grid aesthetic with decorative blobs
 
 ## How to use
-Just open `index.html` in any browser — no dependencies needed!
+click on this link:  https://coder1239756.github.io/HBA/
 
 ## Pages
 1. **HEY!!** — Do you want to see?
