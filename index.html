@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Anya 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --red: #8B1A1A; --cream: #fdf0f0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); min-height: 100vh; overflow: hidden; }
+
+    .page {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--cream);
+      background-image: linear-gradient(rgba(139,26,26,0.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(139,26,26,0.08) 1px, transparent 1px);
+      background-size: 38px 38px;
+      opacity: 0; pointer-events: none; transition: opacity 0.55s ease;
+      padding: 20px; overflow: hidden;
+    }
+    .page.active { opacity: 1; pointer-events: all; }
+
+    .blob { position: absolute; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; background: var(--red); z-index: 0; }
+    .blob-tl { width: 220px; height: 220px; top: -60px; left: -60px; }
+    .blob-br { width: 240px; height: 240px; bottom: -70px; right: -50px; }
+
+    .content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px; text-align: center; max-width: 520px;
+    }
+
+    .cat-wrap { filter: drop-shadow(0 10px 20px rgba(139,26,26,0.28)); animation: float 3s ease-in-out infinite; }
+    .cat-wrap svg { display: block; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    @keyframes floatWiggle { 0%,100%{transform:translateY(0) rotate(0deg)} 30%{transform:translateY(-12px) rotate(-3deg)} 70%{transform:translateY(-8px) rotate(3deg)} }
+    @keyframes popIn { 0%{transform:scale(0.4);opacity:0} 100%{transform:scale(1);opacity:1} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.22)} }
+    @keyframes confettiFall { 0%{transform:translateY(0) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+    @keyframes floatUp { 0%{transform:translateY(0) scale(1);opacity:.8} 100%{transform:translateY(-100vh) scale(.5);opacity:0} }
+    @keyframes spin { 0%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} 100%{transform:rotate(-6deg)} }
+
+    .hey-title { font-family:'Pacifico',cursive; font-size:3.5rem; color:var(--red); text-shadow:3px 3px 0 rgba(139,26,26,.15); animation:popIn .7s cubic-bezier(.175,.885,.32,1.275); }
+    .hey-sub { font-family:'Dancing Script',cursive; font-size:2rem; color:#555; }
+    .hey-sub2 { font-family:'Dancing Script',cursive; font-size:1.6rem; color:#777; }
+    .hdu-title { font-family:'Pacifico',cursive; font-size:3rem; color:var(--red); animation:shake .6s ease; }
+    .good-title { font-family:'Dancing Script',cursive; font-size:2.6rem; color:var(--red); animation:popIn .6s cubic-bezier(.175,.885,.32,1.275); }
+    .bday-title { font-family:'Pacifico',cursive; font-size:2.5rem; color:var(--red); animation:popIn .7s ease; }
+    .bday-sub { font-family:'Nunito',sans-serif; font-weight:700; font-size:1rem; color:#555; letter-spacing:.08em; text-transform:uppercase; line-height:1.9; }
+    .final-title { font-family:'Pacifico',cursive; font-size:2.2rem; color:var(--red); }
+    .final-msg { font-family:'Dancing Script',cursive; font-size:1.5rem; color:#555; line-height:1.65; max-width:400px; }
+    .hearts { font-size:2rem; animation:heartbeat 1.2s ease infinite; }
+
+    .btn-row { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+    .btn { padding:13px 40px; border:none; border-radius:50px; font-family:'Nunito',sans-serif; font-size:1.25rem; font-weight:900; cursor:pointer; transition:transform .18s,box-shadow .18s; text-decoration:underline; background:var(--red); color:#fff; box-shadow:0 6px 20px rgba(139,26,26,.35); }
+    .btn:hover { transform:scale(1.08); }
+    .btn:active { transform:scale(0.96); }
+    .btn-next { font-family:'Dancing Script',cursive; font-size:1.5rem; }
+
+    .age-badge { background:var(--red); color:#fff; font-family:'Pacifico',cursive; font-size:1.2rem; border-radius:50%; width:72px; height:72px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(139,26,26,.35); animation:spin 4s linear infinite; flex-shrink:0; }
+
+    .confetti-piece { position:fixed; border-radius:2px; top:-20px; animation:confettiFall linear forwards; z-index:999; pointer-events:none; }
+    .particle { position:fixed; font-size:1.5rem; animation:floatUp linear forwards; pointer-events:none; z-index:0; }
+  </style>
+</head>
+<body>
+
+<!-- ===== PAGE 1: HEY ===== -->
+<div class="page active" id="page1">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-br"></div>
+  <div class="content">
+    <div class="cat-wrap" style="animation-name:floatWiggle;">
+      <svg width="180" height="195" viewBox="0 0 180 195" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="90" cy="168" rx="46" ry="26" fill="#f5f0eb"/>
+        <ellipse cx="52" cy="164" rx="17" ry="9" fill="#eee8e0" transform="rotate(-22,52,164)"/>
+        <ellipse cx="128" cy="164" rx="17" ry="9" fill="#eee8e0" transform="rotate(22,128,164)"/>
+        <ellipse cx="90" cy="100" rx="68" ry="64" fill="#f7f3ee"/>
+        <polygon points="30,58 20,20 55,46" fill="#f7f3ee"/>
+        <polygon points="150,58 160,20 125,46" fill="#f7f3ee"/>
+        <polygon points="34,55 26,28 52,46" fill="#f9c4ce"/>
+        <polygon points="146,55 154,28 128,46" fill="#f9c4ce"/>
+        <path d="M76,52 Q81,43 86,52" stroke="#e0d0c0" stroke-width="1.5" fill="none"/>
+        <path d="M90,48 Q90,39 92,48" stroke="#e0d0c0" stroke-width="1.5" fill="none"/>
+        <path d="M94,52 Q99,43 104,52" stroke="#e0d0c0" stroke-width="1.5" fill="none"/>
+        <ellipse cx="65" cy="95" rx="18" ry="20" fill="#1a0800"/>
+        <ellipse cx="115" cy="95" rx="18" ry="20" fill="#1a0800"/>
+        <ellipse cx="65" cy="95" rx="14" ry="16" fill="#2a1400"/>
+        <ellipse cx="115" cy="95" rx="14" ry="16" fill="#2a1400"/>
+        <circle cx="72" cy="88" r="6" fill="white"/>
+        <circle cx="122" cy="88" r="6" fill="white"/>
+        <circle cx="60" cy="102" r="3" fill="white" opacity=".55"/>
+        <circle cx="110" cy="102" r="3" fill="white" opacity=".55"/>
+        <ellipse cx="55" cy="113" rx="3.5" ry="7" fill="#b8dcff" opacity=".88"/>
+        <ellipse cx="125" cy="113" rx="3.5" ry="7" fill="#b8dcff" opacity=".88"/>
+        <ellipse cx="90" cy="117" rx="7" ry="5" fill="#f9a8b8"/>
+        <path d="M83,123 Q90,130 97,123" stroke="#cc7888" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <line x1="28" y1="115" x2="78" y2="118" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="26" y1="122" x2="78" y2="122" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="102" y1="118" x2="152" y2="115" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="102" y1="122" x2="154" y2="122" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="130" cy="50" rx="14" ry="9" fill="#f48fb1" transform="rotate(-15,130,50)"/>
+        <ellipse cx="150" cy="42" rx="12" ry="8" fill="#f06292" transform="rotate(-15,150,42)"/>
+        <circle cx="140" cy="46" r="5" fill="#e91e8c"/>
+      </svg>
+    </div>
+    <div class="hey-title">HEY!!</div>
+    <div class="hey-sub">I made something for you</div>
+    <div class="hey-sub2">Do you want to see? 🥺</div>
+    <div class="btn-row">
+      <button class="btn" onclick="goTo('page3')">Yes</button>
+      <button class="btn" id="noBtn" onclick="goTo('page2')">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: HOW DARE YOU ===== -->
+<div class="page" id="page2">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-br"></div>
+  <div class="content">
+    <div class="cat-wrap" style="animation:shake .45s ease infinite;">
+      <svg width="182" height="178" viewBox="0 0 182 178" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="91" cy="108" rx="72" ry="66" fill="#c47c30"/>
+        <ellipse cx="91" cy="100" rx="56" ry="48" fill="#d8904a" opacity=".45"/>
+        <path d="M56,72 Q62,63 68,72" stroke="#a86420" stroke-width="1.5" fill="none"/>
+        <path d="M91,66 Q91,56 93,66" stroke="#a86420" stroke-width="1.5" fill="none"/>
+        <path d="M114,72 Q120,63 126,72" stroke="#a86420" stroke-width="1.5" fill="none"/>
+        <polygon points="28,65 14,24 56,52" fill="#c47c30"/>
+        <polygon points="154,65 168,24 126,52" fill="#c47c30"/>
+        <polygon points="33,62 22,33 53,52" fill="#e8a060"/>
+        <polygon points="149,62 160,33 129,52" fill="#e8a060"/>
+        <ellipse cx="28" cy="118" rx="22" ry="16" fill="#c47c30" opacity=".55"/>
+        <ellipse cx="154" cy="118" rx="22" ry="16" fill="#c47c30" opacity=".55"/>
+        <path d="M48,85 Q64,72 80,83" stroke="#5a2800" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M102,83 Q118,72 134,85" stroke="#5a2800" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="64" cy="98" rx="16" ry="11" fill="#1e0800"/>
+        <ellipse cx="118" cy="98" rx="16" ry="11" fill="#1e0800"/>
+        <circle cx="70" cy="93" r="4.5" fill="white"/>
+        <circle cx="124" cy="93" r="4.5" fill="white"/>
+        <ellipse cx="91" cy="118" rx="8" ry="6" fill="#6a2a18"/>
+        <path d="M76,129 Q84,122 91,126 Q98,122 106,129" stroke="#5a1e10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="22" y1="119" x2="74" y2="120" stroke="#8B6020" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="126" x2="74" y2="125" stroke="#8B6020" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="108" y1="120" x2="160" y2="119" stroke="#8B6020" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="108" y1="125" x2="162" y2="126" stroke="#8B6020" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="150" cy="38" r="8" fill="#ff8fab"/>
+        <circle cx="164" cy="34" r="7" fill="#ffb3c6"/>
+        <circle cx="170" cy="48" r="7" fill="#ff8fab"/>
+        <circle cx="160" cy="60" r="7" fill="#ffb3c6"/>
+        <circle cx="146" cy="54" r="7" fill="#ff8fab"/>
+        <circle cx="158" cy="46" r="7" fill="white" opacity=".9"/>
+        <circle cx="158" cy="46" r="3.5" fill="#ffd700"/>
+      </svg>
+    </div>
+    <div class="hdu-title">HOW DARE YOU</div>
+    <button class="btn" onclick="goTo('page1')">Go back</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: THAT'S A GOOD GIRL ===== -->
+<div class="page" id="page3">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-br"></div>
+  <div class="content">
+    <div class="cat-wrap">
+      <svg width="185" height="200" viewBox="0 0 185 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="92" cy="174" rx="48" ry="25" fill="#f5f0eb"/>
+        <ellipse cx="53" cy="170" rx="18" ry="9" fill="#eee8e0" transform="rotate(-20,53,170)"/>
+        <ellipse cx="131" cy="170" rx="18" ry="9" fill="#eee8e0" transform="rotate(20,131,170)"/>
+        <ellipse cx="92" cy="102" rx="70" ry="65" fill="#f7f3ee"/>
+        <polygon points="28,60 18,20 55,48" fill="#f7f3ee"/>
+        <polygon points="156,60 166,20 129,48" fill="#f7f3ee"/>
+        <polygon points="33,57 24,30 52,48" fill="#f9c4ce"/>
+        <polygon points="151,57 160,30 132,48" fill="#f9c4ce"/>
+        <path d="M50,95 Q66,80 82,95" stroke="#1a0800" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M102,95 Q118,80 134,95" stroke="#1a0800" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="46" cy="112" rx="17" ry="11" fill="#f9a8b8" opacity=".45"/>
+        <ellipse cx="138" cy="112" rx="17" ry="11" fill="#f9a8b8" opacity=".45"/>
+        <ellipse cx="92" cy="120" rx="7" ry="5.5" fill="#f9a8b8"/>
+        <path d="M80,127 Q92,140 104,127" stroke="#cc7888" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="26" y1="118" x2="80" y2="121" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="24" y1="125" x2="80" y2="125" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="104" y1="121" x2="158" y2="118" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="104" y1="125" x2="160" y2="125" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="132" cy="50" rx="14" ry="9" fill="#f48fb1" transform="rotate(-15,132,50)"/>
+        <ellipse cx="153" cy="42" rx="12" ry="8" fill="#f06292" transform="rotate(-15,153,42)"/>
+        <circle cx="142" cy="46" r="5" fill="#e91e8c"/>
+        <text x="8" y="62" font-size="22">✨</text>
+        <text x="148" y="78" font-size="18">✨</text>
+        <text x="14" y="155" font-size="16">💕</text>
+        <text x="152" y="155" font-size="16">💕</text>
+      </svg>
+    </div>
+    <div class="good-title">That's a good Gurll 💋</div>
+    <button class="btn" onclick="goTo('page4')">Click</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: HAPPY BIRTHDAY ===== -->
+<div class="page" id="page4">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-br"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="cat-wrap">
+        <svg width="168" height="215" viewBox="0 0 168 215" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="84,10 56,72 112,72" fill="#ff8fab"/>
+          <polygon points="84,10 56,72 84,70" fill="#f06292"/>
+          <line x1="70" y1="41" x2="98" y2="41" stroke="white" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <line x1="63" y1="57" x2="105" y2="57" stroke="white" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <circle cx="84" cy="13" r="8" fill="#ffd700"/>
+          <circle cx="84" cy="13" r="4" fill="#ffb300"/>
+          <ellipse cx="84" cy="122" rx="62" ry="58" fill="#9e9e9e"/>
+          <ellipse cx="84" cy="112" rx="48" ry="42" fill="#bdbdbd" opacity=".5"/>
+          <polygon points="30,80 20,48 56,70" fill="#9e9e9e"/>
+          <polygon points="138,80 148,48 112,70" fill="#9e9e9e"/>
+          <polygon points="35,78 27,54 53,70" fill="#e8a0a8"/>
+          <polygon points="133,78 141,54 115,70" fill="#e8a0a8"/>
+          <ellipse cx="62" cy="116" rx="16" ry="18" fill="#1a0800"/>
+          <ellipse cx="106" cy="116" rx="16" ry="18" fill="#1a0800"/>
+          <circle cx="68" cy="110" r="5.5" fill="white"/>
+          <circle cx="112" cy="110" r="5.5" fill="white"/>
+          <circle cx="57" cy="122" r="3" fill="white" opacity=".5"/>
+          <circle cx="101" cy="122" r="3" fill="white" opacity=".5"/>
+          <ellipse cx="52" cy="135" rx="3.5" ry="8" fill="#b8dcff" opacity=".9"/>
+          <ellipse cx="116" cy="135" rx="3.5" ry="8" fill="#b8dcff" opacity=".9"/>
+          <ellipse cx="84" cy="136" rx="7" ry="5.5" fill="#b87888"/>
+          <path d="M74,144 Q84,150 94,144" stroke="#8a5068" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <line x1="20" y1="134" x2="72" y2="136" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="18" y1="141" x2="72" y2="141" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="96" y1="136" x2="148" y2="134" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="96" y1="141" x2="150" y2="141" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="46" cy="178" rx="20" ry="12" fill="#9e9e9e"/>
+          <ellipse cx="122" cy="178" rx="20" ry="12" fill="#9e9e9e"/>
+          <rect x="56" y="170" width="56" height="36" rx="6" fill="#ffe0b2"/>
+          <rect x="56" y="170" width="56" height="15" rx="6" fill="#f48fb1"/>
+          <rect x="56" y="178" width="56" height="7" fill="#f48fb1"/>
+          <ellipse cx="67" cy="170" rx="5" ry="3.5" fill="white"/>
+          <ellipse cx="84" cy="169" rx="5" ry="3.5" fill="white"/>
+          <ellipse cx="101" cy="170" rx="5" ry="3.5" fill="white"/>
+          <rect x="71" y="157" width="6" height="15" rx="2" fill="#ff8fab"/>
+          <rect x="91" y="155" width="6" height="17" rx="2" fill="#aed581"/>
+          <ellipse cx="74" cy="155" rx="3.5" ry="5.5" fill="#ff9800"/>
+          <ellipse cx="74" cy="153" rx="2" ry="3.5" fill="#ffeb3b"/>
+          <ellipse cx="94" cy="153" rx="3.5" ry="5.5" fill="#ff9800"/>
+          <ellipse cx="94" cy="151" rx="2" ry="3.5" fill="#ffeb3b"/>
+          <circle cx="84" cy="178" r="4" fill="#e53935"/>
+          <line x1="84" y1="174" x2="84" y2="169" stroke="#4caf50" stroke-width="2"/>
+          <circle cx="72" cy="188" r="3.5" fill="#e53935" opacity=".7"/>
+          <circle cx="96" cy="190" r="3" fill="#4caf50" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="age-badge">16!</div>
+    </div>
+    <div class="bday-title">HAPPY BIRTHDAY BBG ❤️</div>
+    <div class="bday-sub">
+      You are my favorite notification 🩷<br/>
+      Stay cute, Stay happy, Stay mine 💕
+    </div>
+    <button class="btn btn-next" onclick="goTo('page5'); launchConfetti();">Next ✨</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: FINAL LOVE NOTE ===== -->
+<div class="page" id="page5">
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-br"></div>
+  <div class="content" style="z-index:2">
+    <div class="cat-wrap">
+      <svg width="172" height="178" viewBox="0 0 172 178" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="86" cy="162" rx="46" ry="22" fill="#f5f0eb"/>
+        <ellipse cx="50" cy="158" rx="17" ry="9" fill="#eee8e0" transform="rotate(-20,50,158)"/>
+        <ellipse cx="122" cy="158" rx="17" ry="9" fill="#eee8e0" transform="rotate(20,122,158)"/>
+        <ellipse cx="86" cy="96" rx="68" ry="64" fill="#f7f3ee"/>
+        <polygon points="27,55 17,18 52,44" fill="#f7f3ee"/>
+        <polygon points="145,55 155,18 120,44" fill="#f7f3ee"/>
+        <polygon points="32,52 23,28 50,44" fill="#f9c4ce"/>
+        <polygon points="140,52 149,28 122,44" fill="#f9c4ce"/>
+        <path d="M50,88 C50,80 59,74 67,82 C74,74 83,80 83,88 C83,96 67,106 67,106 C67,106 50,96 50,88Z" fill="#e91e8c"/>
+        <path d="M89,88 C89,80 98,74 106,82 C113,74 122,80 122,88 C122,96 106,106 106,106 C106,106 89,96 89,88Z" fill="#e91e8c"/>
+        <circle cx="60" cy="80" r="4" fill="white" opacity=".7"/>
+        <circle cx="99" cy="80" r="4" fill="white" opacity=".7"/>
+        <ellipse cx="43" cy="112" rx="17" ry="11" fill="#f9a8b8" opacity=".48"/>
+        <ellipse cx="129" cy="112" rx="17" ry="11" fill="#f9a8b8" opacity=".48"/>
+        <ellipse cx="86" cy="118" rx="7" ry="5.5" fill="#f9a8b8"/>
+        <path d="M74,125 Q86,138 98,125" stroke="#cc7888" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="22" y1="116" x2="75" y2="118" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="123" x2="75" y2="123" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="97" y1="118" x2="150" y2="116" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="97" y1="123" x2="152" y2="123" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="127" cy="46" rx="14" ry="9" fill="#f48fb1" transform="rotate(-15,127,46)"/>
+        <ellipse cx="148" cy="38" rx="12" ry="8" fill="#f06292" transform="rotate(-15,148,38)"/>
+        <circle cx="137" cy="42" r="5" fill="#e91e8c"/>
+        <text x="4" y="40" font-size="18">💖</text>
+        <text x="144" y="56" font-size="16">💕</text>
+        <text x="4" y="145" font-size="16">✨</text>
+        <text x="148" y="145" font-size="16">🌸</text>
+      </svg>
+    </div>
+    <div class="final-title">Happy 16th, Anya! 🎂</div>
+    <div class="final-msg">
+      You are one of a kind —<br/>
+      pure heart, beautiful soul. 🌸<br/>
+      May this year be your most<br/>
+      magical yet.<br/>
+      Born September 15, 2010 🎂<br/>
+      Sweet sixteen &amp; shining! ✨
+    </div>
+    <div class="hearts">🎉🎂🎊</div>
+    <button class="btn" onclick="goTo('page1')">Go again 🔄</button>
+  </div>
+</div>
+
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function launchConfetti() {
+    const colors = ['#8B1A1A','#e74c3c','#f48fb1','#f9a825','#a5d6a7','#90caf9','#ce93d8','#ffd700'];
+    for (let i = 0; i < 90; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.width = (8 + Math.random() * 8) + 'px';
+        el.style.height = (8 + Math.random() * 8) + 'px';
+        el.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }, i * 35);
+    }
+  }
+
+  function launchParticles() {
+    const emojis = ['🌸','💖','✨','🎉','🎂','🌷','💕','🎈','🩷','⭐'];
+    for (let i = 0; i < 22; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 95 + 'vw';
+        el.style.bottom = '-2rem';
+        el.style.animationDuration = (3 + Math.random() * 3) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+      }, i * 200);
+    }
+  }
+
+  const obs = new MutationObserver(() => {
+    if (document.getElementById('page5').classList.contains('active')) launchParticles();
+  });
+  obs.observe(document.getElementById('page5'), { attributes: true, attributeFilter: ['class'] });
+
+  const noBtn = document.getElementById('noBtn');
+  noBtn.addEventListener('mouseover', () => {
+    const maxX = window.innerWidth - 90;
+    const maxY = window.innerHeight - 55;
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = Math.random() * maxX + 'px';
+    noBtn.style.top = Math.random() * maxY + 'px';
+    noBtn.style.zIndex = '100';
+  });
+</script>
+</body>
+</html>
